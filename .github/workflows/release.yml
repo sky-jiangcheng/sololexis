@@ -403,15 +403,31 @@ jobs:
           done
           echo "iOS 图标 alpha 校验通过"
 
-      # 校验归档产物（而非仓库源文件）里的权限与出口合规声明，避免假绿灯到 TestFlight。
-      - name: Verify microphone permission in source plist
+      # Tauri 的 ios init 会用模板生成 *_iOS/Info.plist，不会带入 Info.ios.plist 里的
+      # 键（布尔型 ITSAppUsesNonExemptEncryption 更是连 ios build 合并时都会丢）。
+      # 因此在 ios init 后、校验与归档前，直接向生成的 Info.plist 注入两个必需键。
+      - name: Inject iOS plist keys (mic permission + export compliance)
+        run: |
+          MIC_DESC=$(/usr/libexec/PlistBuddy -c "Print :NSMicrophoneUsageDescription" src-tauri/Info.ios.plist)
+          for P in src-tauri/gen/apple/*_iOS/Info.plist; do
+            [ -f "$P" ] || continue
+            /usr/libexec/PlistBuddy -c "Delete :NSMicrophoneUsageDescription" "$P" >/dev/null 2>&1 || true
+            /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string $MIC_DESC" "$P"
+            /usr/libexec/PlistBuddy -c "Delete :ITSAppUsesNonExemptEncryption" "$P" >/dev/null 2>&1 || true
+            /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$P"
+            echo "OK: $P 已注入 NSMicrophoneUsageDescription 与 ITSAppUsesNonExemptEncryption = NO"
+          done
+
+      # 校验源 plist 与已注入的生成 plist；归档 .app/Info.plist 另有最终硬校验。
+      - name: Verify iOS plist keys
         run: |
           for P in src-tauri/Info.ios.plist src-tauri/gen/apple/*_iOS/Info.plist; do
             [ -f "$P" ] || continue
             if /usr/libexec/PlistBuddy -c "Print :NSMicrophoneUsageDescription" "$P" >/dev/null 2>&1; then
               echo "OK: $P 含 NSMicrophoneUsageDescription"
             else
-              echo "WARN: $P 缺失 NSMicrophoneUsageDescription，语音输入会被 iOS 拒绝"
+              echo "::error::$P 缺失 NSMicrophoneUsageDescription，语音输入会被 iOS 拒绝"
+              exit 1
             fi
             # 缺失会让 App Store Connect 把构建卡在 Missing Compliance，
             # 外部测试组公开链接报「此 Beta 版现在不接受任何新的测试人员」。
@@ -489,18 +505,6 @@ jobs:
               f.write(''.join(out))
           print("Xcode signing configured")
           PYEOF
-
-      # Tauri 的 ios init 合并 Info.ios.plist 时不会带入布尔型出口合规键，
-      # 直接对生成后的 Xcode Info.plist 注入，确保归档产物一定有
-      # ITSAppUsesNonExemptEncryption = NO（否则会卡在 Missing Compliance）。
-      - name: Inject export compliance into generated Info.plist
-        run: |
-          for P in src-tauri/gen/apple/*_iOS/Info.plist; do
-            [ -f "$P" ] || continue
-            /usr/libexec/PlistBuddy -c "Delete :ITSAppUsesNonExemptEncryption" "$P" >/dev/null 2>&1 || true
-            /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$P"
-            echo "OK: $P 已注入 ITSAppUsesNonExemptEncryption = NO"
-          done
 
       - name: Build iOS archive
         env:
