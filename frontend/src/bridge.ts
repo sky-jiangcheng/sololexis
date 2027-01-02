@@ -103,6 +103,8 @@ export async function appVersion(): Promise<string> {
 export const api = {
   config: () => call<Config>('get_config'),
   startupWarnings: () => call<string[]>('startup_warnings'),
+  /** iOS Storefront 是否为 CN（中国大陆 App Store）。 */
+  isMainlandStorefront: () => call<boolean>('is_mainland_storefront'),
   snapshot: () => call<MachineSnapshot>('get_snapshot'),
 
   startSession: (topic: string, role?: RoleId | null, mode?: SessionMode | null) =>

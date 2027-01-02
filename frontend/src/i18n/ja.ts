@@ -216,6 +216,7 @@ export const ja: Record<keyof typeof zh, string> = {
   'settings.apiKeyDesc': 'この端末で暗号化して保存します。空欄なら現在の値を保持します。',
   'settings.dashscopeKeyRequired': 'iOS では初期設定で通義千問（DashScope）を使用します。設定画面でご自身の DashScope API Key を入力して練習を始めてください。キーは端末内で暗号化され、課金はご自身のアカウントに請求されます。',
   'settings.aigcDisclosure': 'AI生成コンテンツ表示：通義千問（DashScope）利用時の届出済みサービスは「通義千問大模型」（ZheJiang-TongYiQianWen-20230901、アルゴリズム 網信算備 330110507206401230035号）です。',
+  'settings.mainlandLocked': '中国本土 App Store 版では届出済みの通義千問（DashScope）のみ利用できます。設定で DashScope を選び、ご自身の API Key を入力してください。',
   'settings.apiKeyOptional': 'このプロバイダーはキー不要です。空欄のままで構いません。',
   'settings.scoreModel': '採点モデル',
   'settings.scoreModelDesc': '一覧から選ぶか、モデル ID を直接入力してください。',

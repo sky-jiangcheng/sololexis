@@ -217,6 +217,7 @@ export const zh = {
   'settings.apiKeyDesc': '加密保存在本机；留空表示保持原值不变。',
   'settings.dashscopeKeyRequired': 'iOS 默认使用已备案的通义千问（百炼）。请在设置页填入你自己的百炼 API Key 后开始练习——密钥加密保存在本机，费用由你的阿里云账号承担。',
   'settings.aigcDisclosure': '人工智能生成内容公示：使用通义千问（百炼）时，已备案服务为「通义千问大模型」（ZheJiang-TongYiQianWen-20230901；算法网信算备 330110507206401230035号）。',
+  'settings.mainlandLocked': '中国大陆 App Store 版本仅支持已备案的通义千问（百炼）。请在设置页选择百炼并填入你自己的百炼 API Key 后继续。',
   'settings.apiKeyOptional': '该供应商无需鉴权，留空即可。',
   'settings.scoreModel': '打分模型',
   'settings.scoreModelDesc': '可以下拉选，也可以直接填模型 ID。',

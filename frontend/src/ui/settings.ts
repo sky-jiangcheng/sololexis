@@ -1260,6 +1260,15 @@ export function openSettings(section?: SectionId): void {
   refreshDirty();
   void refreshLan();
   void refreshMemoryCard();
+  // 中国大陆 App Store 版本锁定已备案模型：禁用供应商与端点选择（后端也会硬校验）。
+  void api
+    .isMainlandStorefront()
+    .catch(() => false)
+    .then((mainland) => {
+      byId<HTMLSelectElement>('f-provider').disabled = mainland;
+      byId<HTMLInputElement>('f-url').disabled = mainland;
+      if (mainland) byId<HTMLSelectElement>('f-provider').value = 'dashscope';
+    });
   // 不自动聚焦任何控件：落在文本框上会让用户以为那里有错误提示。
 }
 

@@ -216,6 +216,7 @@ export const en: Record<keyof typeof zh, string> = {
   'settings.apiKeyDesc': 'Encrypted on this device; leave blank to keep the current value.',
   'settings.dashscopeKeyRequired': 'SoloLexis defaults to Qwen (DashScope) on iOS. Add your own DashScope API key in Settings to start practicing — it is encrypted on this device and billed to your own account.',
   'settings.aigcDisclosure': 'AI-generated content notice: when using Qwen (DashScope), the filed service is 通义千问大模型 (ZheJiang-TongYiQianWen-20230901; algorithm 网信算备 330110507206401230035号).',
+  'settings.mainlandLocked': 'In the China mainland App Store, SoloLexis is locked to the filed Qwen (DashScope) service. Select DashScope in Settings and enter your own DashScope API key to continue.',
   'settings.apiKeyOptional': 'This provider needs no key; leaving it blank is fine.',
   'settings.scoreModel': 'Scoring model',
   'settings.scoreModelDesc': 'Pick one from the list, or type the model ID yourself.',

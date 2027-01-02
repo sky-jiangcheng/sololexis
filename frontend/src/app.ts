@@ -598,6 +598,11 @@ async function boot(): Promise<void> {
   if (store.config?.model?.provider === 'dashscope' && !store.config.model.api_key) {
     warnings.push(t('settings.dashscopeKeyRequired'));
   }
+  // 中国大陆 App Store 用户锁定已备案的通义千问；若历史配置不是它，给一条明确提示。
+  const mainland = await api.isMainlandStorefront().catch(() => false);
+  if (mainland && store.config?.model?.provider !== 'dashscope') {
+    warnings.push(t('settings.mainlandLocked'));
+  }
   const banner = byId('startup-banner');
   banner.replaceChildren(...warnings.map((warning) => el('div', 'startup-warning', warning)));
   banner.classList.toggle('hidden', warnings.length === 0);
