@@ -25,6 +25,7 @@
 | Keywords | 见 `appstore/asc-listing-en.md`（98 / 100 字符，无空格逗号分隔） |
 | Technical Support URL | `https://github.com/sky-jiangcheng/sololexis/issues` |
 | Marketing URL | `https://github.com/sky-jiangcheng/sololexis` |
+| Privacy Policy URL | `https://github.com/sky-jiangcheng/sololexis/blob/main/PRIVACY.md` |
 | Copyright | `2026 sky-jiangcheng and SoloLexis contributors`（文本字段，非 URL） |
 
 > 完整可直接复制的英文文案：`appstore/asc-listing-en.md`。
