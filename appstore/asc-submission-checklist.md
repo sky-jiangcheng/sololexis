@@ -1,6 +1,6 @@
 # SoloLexis — App Store Connect 提审清单（非大陆区）
 
-版本：2.3.0 · 英文界面 · 个人开发者账号 · 目标：先上非中国大陆地区
+版本：2.4.0 · 英文界面 · 个人开发者账号 · 目标：先上非中国大陆地区
 
 ## 1. 地区与合规（决定性一步）
 
@@ -76,7 +76,7 @@
 
 ## 5. 提审前核对
 
-- [ ] 等 v2.3.0 的 iOS 构建（如 2.3.0 (62.1)）在 App Store Connect 显示、**不再是 Missing Compliance**
+- [ ] 等 v2.4.0 的 iOS 构建在 App Store Connect 显示、**不再是 Missing Compliance**
 - [ ] 将该构建加入 TestFlight 外部测试组的公开链接，并替换旧 56.1 / 57.1
 - [ ] 确认构建带 `ITSAppUsesNonExemptEncryption = NO` 与 `NSMicrophoneUsageDescription`（CI 已双校验）
 - [ ] 90725（iOS 26.5 SDK）是 2027-04 才生效的预告警告，不阻塞本次提审；CI 已加 Xcode 27+ 自动切换
