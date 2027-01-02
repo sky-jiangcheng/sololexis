@@ -194,7 +194,8 @@ function settingsMarkup(): string {
                   'settings.provider',
                   '供应商',
                   `<select class="select" id="f-provider"></select>
-                   <span class="field-hint" id="f-provider-note"></span>`,
+                   <span class="field-hint" id="f-provider-note"></span>
+                   <span class="field-hint" id="f-aigc-disclosure" data-i18n="settings.aigcDisclosure"></span>`,
                 )}
                 ${field(
                   'settings.baseUrl',

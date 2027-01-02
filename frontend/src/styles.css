@@ -1548,6 +1548,15 @@ button {
   text-transform: uppercase;
 }
 
+.ai-generated-tag {
+  font-size: 0.85em;
+  letter-spacing: 0.02em;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-faint);
+}
+
 .msg-user .msg-meta {
   justify-content: flex-end;
 }

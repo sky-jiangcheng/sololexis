@@ -76,6 +76,10 @@ export function addMessage(role: MessageRole, text: string): HTMLElement {
   const meta = el('div', 'msg-meta');
   meta.append(el('span', 'msg-role', roleLabel(role)));
   meta.append(el('span', 'msg-time', clock()));
+  // 《人工智能生成合成内容标识办法》：AI 生成的对话/提示/译文显式标注。
+  if (role !== 'user') {
+    meta.append(el('span', 'ai-generated-tag', t('common.aiGenerated')));
+  }
   body.append(meta);
   const bubble = el('div', 'bubble', text);
   body.append(bubble);

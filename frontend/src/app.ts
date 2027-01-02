@@ -593,6 +593,11 @@ async function boot(): Promise<void> {
   }
 
   const warnings = await api.startupWarnings().catch(() => [] as string[]);
+  // iOS 默认指向已备案的通义千问；首次运行密钥由用户自带，
+  // 没填 Key 时先给一条明确引导，避免用户打完一句话才撞到鉴权错误。
+  if (store.config?.model?.provider === 'dashscope' && !store.config.model.api_key) {
+    warnings.push(t('settings.dashscopeKeyRequired'));
+  }
   const banner = byId('startup-banner');
   banner.replaceChildren(...warnings.map((warning) => el('div', 'startup-warning', warning)));
   banner.classList.toggle('hidden', warnings.length === 0);

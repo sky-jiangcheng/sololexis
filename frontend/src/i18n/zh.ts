@@ -215,6 +215,8 @@ export const zh = {
   'settings.baseUrlDesc': 'OpenAI 兼容接口的根地址。',
   'settings.apiKey': 'API Key',
   'settings.apiKeyDesc': '加密保存在本机；留空表示保持原值不变。',
+  'settings.dashscopeKeyRequired': 'iOS 默认使用已备案的通义千问（百炼）。请在设置页填入你自己的百炼 API Key 后开始练习——密钥加密保存在本机，费用由你的阿里云账号承担。',
+  'settings.aigcDisclosure': '人工智能生成内容公示：使用通义千问（百炼）时，已备案服务为「通义千问大模型」（ZheJiang-TongYiQianWen-20230901；算法网信算备 330110507206401230035号）。',
   'settings.apiKeyOptional': '该供应商无需鉴权，留空即可。',
   'settings.scoreModel': '打分模型',
   'settings.scoreModelDesc': '可以下拉选，也可以直接填模型 ID。',
@@ -378,6 +380,7 @@ export const zh = {
   'common.updateFailed': '更新失败',
   'error.network': '网络请求失败，请稍后重试。',
   'common.loadFailed': '加载失败：{msg}',
+  'common.aiGenerated': 'AI 生成',
   // 应用内确认弹窗（替掉 window.confirm：Tauri 的 WKWebView 里原生 confirm 不弹窗）。
   'confirm.ok': '确定',
   'confirm.cancel': '取消',
