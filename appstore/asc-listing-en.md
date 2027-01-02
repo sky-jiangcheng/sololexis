@@ -25,23 +25,26 @@ WHY WRITE FIRST
 Sounding unnatural is rarely an accent problem — it is usually that you never worked out what to say. Voice-only tools ask you to speak before you have a line. SoloLexis lets you compose, score and compare in text first, then read the final version aloud.
 
 A RUBRIC YOU CAN ACT ON
-Each turn is single-attempt by default: write one line, receive a clear score and one upgrade expression, then move on — you are never trapped resubmitting the same sentence. If you want to revise, compare your original and rewritten versions side by side. Dimension weights and comments show what actually held you back, rather than hiding everything behind one opaque total.
+Each turn is single-attempt by default: write one line, receive a clear score and one upgrade expression, then move on. To revise, compare your original and rewritten versions side by side. Dimension weights and comments show what held you back, rather than hiding everything behind one opaque total.
 
 YOUR SETUP, YOUR MODEL
-Run models locally with Ollama, or connect any OpenAI-compatible endpoint. Scoring and conversation can use different models, so you can pair a strong evaluator with a fast local chat model. One configuration file and one SQLite session store hold everything on your machine; API keys are encrypted at rest. A manual read-only LAN sync shares a snapshot with a 6-digit pairing code and secrets stripped.
+Run models locally with Ollama, or connect any OpenAI-compatible endpoint. Scoring and conversation can use different models. One configuration file and one SQLite session store hold everything on your machine; API keys are encrypted at rest. A manual read-only LAN sync shares a secret-free snapshot with a 6-digit pairing code.
 
 BEYOND THE CORE LOOP
 • Boost mode: chat with a polished expression under each line, with no scoring — ideal for warming up.
 • Translate mode: write in your native language to see it rendered in your target language, and keep the conversation going.
 • Voice: read your lines aloud with text-to-speech, or dictate with speech recognition when your WebView supports it.
-• Insights: a mistake book that jumps back into the exact session, a 14-day progress trend, dimension averages, and a level assessment with one-tap recommended partners and topics.
+• Insights: a mistake book that jumps back into the exact session, a 14-day progress trend, dimension averages, and a level assessment with recommended partners and topics.
 • Session management: search, filter, sort, pin, rename, delete and export to Markdown or JSON.
 
 PRIVATE BY DESIGN
 Your sessions and progress live on your device. No cloud account, no streak pressure — your practice stays yours.
 
 WHO IT IS FOR
-Learners who know enough vocabulary to write a sentence but freeze when it is time to say it; professionals who want to sound natural in small talk and everyday conversations; anyone who wants a calm place to turn "I know this word" into "I can say this line." No streaks, no leaderboards, no pressure — just one sentence at a time.
+Learners who know enough vocabulary to write a sentence but freeze when it is time to say it; professionals who want to sound natural in small talk and everyday conversations; anyone who wants a calm place to turn "I know this word" into "I can say this line." No streaks, no leaderboards.
+
+AI-GENERATED CONTENT DISCLOSURE
+On iOS, the default model is Qwen (DashScope). Registered service: 通义千问大模型 (ZheJiang-TongYiQianWen-20230901; algorithm 网信算备 330110507206401230035号). AI-generated replies and scores are labeled in the app. You bring your own API key and connect directly — no shared key or relay.
 
 Practice quietly, say it steadily.
 

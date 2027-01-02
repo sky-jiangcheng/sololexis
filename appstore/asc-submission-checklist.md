@@ -7,6 +7,7 @@
 **App → 定价与可售地区（App Information → Availability）**
 - [ ] **不勾选 China mainland（中国大陆）**；其余目标地区按需勾选（美国、中国香港、中国澳门、中国台湾、日本、英国等）
 - [ ] 由于不含中国大陆，AIGC 与 Security Assessment 两项声明**无需填写、无需提交任何备案材料**
+- [ ] 若后续要进中国大陆：用 `--features mainland-compliance` 单独构建（`core` / `src-tauri` 已加该 feature，锁定只能使用已备案的通义千问端点），并到阿里云百炼以个人身份申请盖章合作证明，在 App 合规页 AIGC 选「是」填 `ZheJiang-TongYiQianWen-20230901` + `网信算备 330110507206401230035号`；安全评估选「否」
 - [ ] 后续若想进大陆，另按「个人身份申请阿里云百炼合作证明 → 补 AI 生成标识与备案公示 → 提交合规声明」流程走，不影响本次提审
 
 **App 合规（App Compliance）**
