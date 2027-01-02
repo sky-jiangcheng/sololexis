@@ -38,6 +38,26 @@ pub fn startup_warnings(state: State<'_, AppState>) -> Vec<String> {
     state.startup_warnings.clone()
 }
 
+/// 运行时探测 iOS App Store 地区：CN 表示中国大陆区，需要锁定已备案模型。
+#[tauri::command]
+pub fn is_mainland_storefront() -> bool {
+    crate::storefront::is_mainland()
+}
+
+/// 中国大陆区配置硬门：只允许已备案的通义千问（百炼）预设端点。
+/// 非大陆区、桌面端直接放行。
+fn enforce_mainland_compliance(config: &Config) -> Result<(), ErrorPayload> {
+    if !crate::storefront::is_mainland() {
+        return Ok(());
+    }
+    sololexis_core::validate_mainland_compliance("model", &config.model.resolve_endpoint(None))?;
+    let chat = config.model.chat_endpoint();
+    if chat.provider != config.model.resolve_endpoint(None).provider {
+        sololexis_core::validate_mainland_compliance("chat", &chat)?;
+    }
+    Ok(())
+}
+
 /// 对话角色注册表：桌面端用它渲染角色选择器与场景话题。
 ///
 /// 话题跟随目标语言，所以从 state 里取当前配置，而不是让前端再传一份。
@@ -373,6 +393,7 @@ pub async fn probe_endpoint(base_url: String) -> Result<bool, ErrorPayload> {
 /// 仅供 CLI / 测试直接调用，不注册到 Tauri IPC（前端无需此命令，收敛攻击面）。
 #[allow(dead_code)]
 pub async fn save_config(state: State<'_, AppState>, config: Config) -> Result<(), ErrorPayload> {
+    enforce_mainland_compliance(&config)?;
     config.validate()?;
     // 先下发阈值再落盘：反过来会让「阈值没生效」和「配置没保存」两种失败
     // 混在同一个错误里，界面只显示一行「保存失败」，用户分不清到底成了没成。
@@ -643,6 +664,7 @@ pub async fn save_settings(
         .filter(|lang| !lang.is_empty());
 
     // 一次校验：任何一项不合法都不落盘。
+    enforce_mainland_compliance(&config)?;
     config.validate()?;
     // 先下发阈值再落盘：反过来会让「阈值没生效」和「配置没保存」两种失败
     // 混在同一个错误里，界面只显示一行「保存失败」，用户分不清到底成了没成。

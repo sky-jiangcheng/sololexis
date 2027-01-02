@@ -1,5 +1,6 @@
 mod commands;
 pub mod lan_server;
+pub mod storefront;
 
 use sololexis_app::App;
 use std::sync::{Arc, Mutex};
@@ -77,6 +78,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             commands::get_config,
             commands::startup_warnings,
+            commands::is_mainland_storefront,
             commands::list_providers,
             commands::list_roles,
             commands::set_role,

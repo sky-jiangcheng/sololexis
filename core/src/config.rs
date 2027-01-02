@@ -1205,19 +1205,17 @@ impl ModelConfig {
                     format!("供应商 {id:?} 需要 API Key"),
                 ));
             }
-            #[cfg(all(feature = "mainland-compliance", target_os = "ios"))]
-            validate_mainland_compliance(field, endpoint)?;
         }
 
         Ok(())
     }
 }
 
-/// 中国大陆合规构建对模型端点的硬约束：只允许已备案的通义千问（百炼）预设端点。
+/// 中国大陆区对模型端点的硬约束：只允许已备案的通义千问（百炼）预设端点。
 ///
-/// 只在 `mainland-compliance` feature + iOS 构建里接入 `validate()`，
-/// 避免桌面/测试构建被这个平台专属开关影响。
-fn validate_mainland_compliance(field: &str, endpoint: &ModelEndpoint) -> Result<(), ConfigError> {
+/// 由 Tauri 层在探测到 iOS Storefront 为 CN 时调用；不写死在 `validate()` 里，
+/// 因为同一份 IPA 会同时服务大陆与非大陆地区。
+pub fn validate_mainland_compliance(field: &str, endpoint: &ModelEndpoint) -> Result<(), ConfigError> {
     let id = endpoint.provider.unwrap_or(ProviderId::Custom);
     let spec = providers::lookup(id)
         .ok_or_else(|| ConfigError::invalid(format!("{field}.provider"), "未知供应商"))?;

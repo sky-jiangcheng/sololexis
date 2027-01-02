@@ -32,7 +32,7 @@ pub use config::{
     adopt_legacy_db, build_provider_config, config_path, decrypt_secret, encrypt_secret,
     ensure_master_key, ensure_master_key_checked, expand_tilde, load_master_into_env,
     load_master_key, master_key_path, pairing_code, rotate_master_key, save_config_file,
-    save_master_key, AppConfig, AsrConfig, AsrEngine, ChatOverride, Config, ConfigError,
+    save_master_key, validate_mainland_compliance, AppConfig, AsrConfig, AsrEngine, ChatOverride, Config, ConfigError,
     CorrectionConfig, Language, ModelConfig, ModelEndpoint, ModelSource, PersistenceConfig,
     Persona, ProviderConfigRequest, Rubric, RubricDimension, Secret, Thresholds, TtsConfig,
     TtsEngine, UiLanguage, APP_SLUG, CONFIG_VERSION, LEGACY_SLUGS, MASTER_ENV,
