@@ -59,6 +59,16 @@
 - `appstore/promo/promo-5244x2950.png`（16:9）
 - `appstore/promo/promo-3840x1646.png`（21:9）
 
+**搜索结果素材（Search Results）**
+
+| 尺寸 | 文件 |
+| :--- | :--- |
+| 5244 × 2950 | `appstore/search-results/search-5244x2950.png` |
+| 3840 × 2560 | `appstore/search-results/search-3840x2560.png` |
+| 1920 × 1280 | `appstore/search-results/search-1920x1280.png` |
+
+生成脚本：`scripts/render-search-results.py`
+
 **6.9" 竖版底图与生成脚本（备查）**
 - `appstore/ios/01-home.png` … `04-settings.png`（1320×2868）
 - `scripts/capture-ios-screenshots.mjs`、`scripts/capture-ipad-screenshots.mjs`、`scripts/render-appstore-connect-assets.py`、`scripts/render-appstore-promo.py`
