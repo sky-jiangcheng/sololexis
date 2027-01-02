@@ -37,10 +37,9 @@
 
 ## 4. 素材对应目录
 
-**App 预览（App Preview，1920×886 横 / 886×1920 竖）**
-- `appstore/connect/preview-1920x886.png`
-- `appstore/connect/preview-886x1920.png`
-- 说明：这两张是英文预览封面；App Store Connect 的 App Preview 通常要求上传 mp4/mov 视频，若省略预览可只传下方截屏
+**App 预览（App Preview，1920×886 横 / 886×1920 竖；iPad 1600×1200 横 / 1200×1600 竖）**
+- `appstore/connect/preview-1920x886.png`、`appstore/connect/preview-886x1920.png`（iPhone）
+- `appstore/connect/preview-1600x1200.png`、`appstore/connect/preview-1200x1600.png`（13" iPad）
 
 **App 截屏（App Screenshots，每尺寸 4 张，顺序：首页 → 对话反馈 → 写作 → 设置）**
 
@@ -50,6 +49,10 @@
 | 1179 × 2556（6.9" 竖） | `appstore/connect/screenshots-1179x2556/` |
 | 2622 × 1206（6.5" 横） | `appstore/connect/screenshots-2622x1206/` |
 | 1206 × 2622（6.5" 竖） | `appstore/connect/screenshots-1206x2622/` |
+| 2732 × 2048（13" iPad 横） | `appstore/connect/screenshots-2732x2048/` |
+| 2048 × 2732（13" iPad 竖） | `appstore/connect/screenshots-2048x2732/` |
+| 2752 × 2064（13" iPad 横） | `appstore/connect/screenshots-2752x2064/` |
+| 2064 × 2752（13" iPad 竖） | `appstore/connect/screenshots-2064x2752/` |
 
 **宣传图（按需用于产品页/外部宣传，非 App Store 必填）**
 - `appstore/promo/promo-5244x2950.png`（16:9）
@@ -57,7 +60,7 @@
 
 **6.9" 竖版底图与生成脚本（备查）**
 - `appstore/ios/01-home.png` … `04-settings.png`（1320×2868）
-- `scripts/capture-ios-screenshots.mjs`、`scripts/render-appstore-connect-assets.py`、`scripts/render-appstore-promo.py`
+- `scripts/capture-ios-screenshots.mjs`、`scripts/capture-ipad-screenshots.mjs`、`scripts/render-appstore-connect-assets.py`、`scripts/render-appstore-promo.py`
 
 ## 5. 提审前核对
 

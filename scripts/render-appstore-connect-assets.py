@@ -203,16 +203,79 @@ def make_preview_portrait(w=886, h=1920):
     canvas.convert('RGB').save(OUT / f'preview-{w}x{h}.png', optimize=True)
 
 
+IPAD_SHOTS = ROOT / 'appstore' / 'ipad'
+IPAD_SHOTS_P = IPAD_SHOTS / 'portrait'
+
+
+def ipad_card(src_path, w, corner=26, border=8):
+    """4:3 平板卡片：圆角白边 + 界面，供预览封面使用。"""
+    h = round(w * 3 / 4)
+    inner = fit_exact(src_path, w, h).convert('RGBA')
+    mask = Image.new('L', (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), radius=corner, fill=255)
+    outer = Image.new('RGBA', (w + border * 2, h + border * 2), (255, 255, 255, 255))
+    omask = Image.new('L', outer.size, 0)
+    ImageDraw.Draw(omask).rounded_rectangle((0, 0, outer.width - 1, outer.height - 1),
+                                            radius=corner + border, fill=255)
+    outer.putalpha(omask)
+    outer.alpha_composite(inner, (border, border))
+    # 用界面自己的圆角裁掉内层直角
+    inner.putalpha(mask)
+    outer = Image.new('RGBA', (w + border * 2, h + border * 2), (255, 255, 255, 255))
+    outer.putalpha(omask)
+    outer.alpha_composite(inner, (border, border))
+    return outer
+
+
+def make_ipad_assets():
+    """13 英寸 iPad 截屏与预览（App Store Connect 要求的 6 个尺寸）。"""
+    OUT.mkdir(parents=True, exist_ok=True)
+    # App 截屏：纯 iPad 界面（横用横屏源、竖用竖屏源），零装饰、零变形
+    for w, h, src_dir in [
+        (2732, 2048, IPAD_SHOTS), (2752, 2064, IPAD_SHOTS),
+        (2048, 2732, IPAD_SHOTS_P), (2064, 2752, IPAD_SHOTS_P),
+    ]:
+        d = OUT / f'screenshots-{w}x{h}'
+        d.mkdir(parents=True, exist_ok=True)
+        for name in SHOT_FILES:
+            fit_exact(src_dir / name, w, h).save(d / name, optimize=True)
+
+    # 预览横版 1600×1200：左文案 + 右 iPad 大卡
+    canvas = gradient_bg(1600, 1200).convert('RGBA')
+    draw_preview_copy(
+        canvas, x=80, y_icon=76, icon_size=96, title=86, sub=38, step=24,
+        foot=(1090, 'Local-first  ·  English · Japanese · German · Spanish', 21), gap=24,
+    )
+    card = ipad_card(IPAD_SHOTS / '01-home.png', 840, corner=26, border=8)
+    paste_shadow(canvas, card, 700, 300, blur=42, dy=24, alpha=95)
+    canvas.convert('RGB').save(OUT / 'preview-1600x1200.png', optimize=True)
+
+    # 预览竖版 1200×1600：上文案 + 下 iPad 大卡
+    canvas = gradient_bg(1200, 1600).convert('RGBA')
+    draw_preview_copy(
+        canvas, x=90, y_icon=70, icon_size=92, title=84, sub=36, step=23,
+        foot=(1515, 'Local-first  ·  EN / JA / DE / ES', 21), gap=22,
+    )
+    card = ipad_card(IPAD_SHOTS / '02-practice-feedback.png', 980, corner=30, border=9)
+    paste_shadow(canvas, card, (1200 - card.width) // 2, 700, blur=42, dy=24, alpha=95)
+    canvas.convert('RGB').save(OUT / 'preview-1200x1600.png', optimize=True)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    make_preview_landscape()
-    make_preview_portrait()
-    for w, h in [(2556, 1179), (1179, 2556), (2622, 1206), (1206, 2622)]:
-        if w > h:
-            make_horizontal_screenshots(w, h)
-        else:
-            make_vertical_screenshots(w, h)
+    if '--ipad' in sys.argv:
+        make_ipad_assets()
+    else:
+        make_preview_landscape()
+        make_preview_portrait()
+        for w, h in [(2556, 1179), (1179, 2556), (2622, 1206), (1206, 2622)]:
+            if w > h:
+                make_horizontal_screenshots(w, h)
+            else:
+                make_vertical_screenshots(w, h)
     for p in sorted(OUT.rglob('*.png')):
+        if '--ipad' in sys.argv and not (p.name.startswith('preview-1600x1200') or p.name.startswith('preview-1200x1600') or any(s in str(p) for s in ['2732x2048', '2048x2732', '2752x2064', '2064x2752'])):
+            continue
         print(p.relative_to(ROOT), Image.open(p).size)
 
 
