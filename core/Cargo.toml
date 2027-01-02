@@ -5,6 +5,12 @@ edition = "2021"
 description = "AI 表达陪练核心逻辑：配置、打分、状态机"
 license = "MIT"
 
+[features]
+# 中国大陆区合规构建：锁定只使用已备案的通义千问（百炼）端点，
+# 保证 App Store Connect 的 AIGC 声明与实际调用一致。
+# 非大陆区构建不启用，桌面与 iOS 仍可自由选择 Ollama / 任意 OpenAI 兼容服务。
+mainland-compliance = []
+
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"

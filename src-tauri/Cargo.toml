@@ -9,6 +9,10 @@ description = "AI 表达陪练桌面端（Tauri v2）"
 name = "sololexis_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
+[features]
+# 透传给 core；中国大陆区 IPA 构建时启用，锁定已备案的通义千问端点。
+mainland-compliance = ["sololexis-core/mainland-compliance"]
+
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 

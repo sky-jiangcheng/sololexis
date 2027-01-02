@@ -35,6 +35,9 @@ pub fn run() {
     sololexis_core::load_master_into_env();
 
     // 启动时加载本地配置（CLI 与桌面端共用同一份）；首次运行没有配置不算异常。
+    // iOS 首次运行默认指向已备案的通义千问（百炼），密钥由用户自带；
+    // 桌面端保持 Ollama 本地默认，不受影响。
+    let ios_first_run = cfg!(target_os = "ios");
     let config_path = sololexis_core::config_path();
     let mut startup_warnings = Vec::new();
     let config = if config_path.exists() {
@@ -47,9 +50,15 @@ pub fn run() {
                 );
                 tracing::warn!("{warning}");
                 startup_warnings.push(warning);
-                sololexis_core::Config::default()
+                if ios_first_run {
+                    sololexis_core::Config::ios_default()
+                } else {
+                    sololexis_core::Config::default()
+                }
             }
         }
+    } else if ios_first_run {
+        sololexis_core::Config::ios_default()
     } else {
         sololexis_core::Config::default()
     };

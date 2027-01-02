@@ -1205,10 +1205,35 @@ impl ModelConfig {
                     format!("供应商 {id:?} 需要 API Key"),
                 ));
             }
+            #[cfg(all(feature = "mainland-compliance", target_os = "ios"))]
+            validate_mainland_compliance(field, endpoint)?;
         }
 
         Ok(())
     }
+}
+
+/// 中国大陆合规构建对模型端点的硬约束：只允许已备案的通义千问（百炼）预设端点。
+///
+/// 只在 `mainland-compliance` feature + iOS 构建里接入 `validate()`，
+/// 避免桌面/测试构建被这个平台专属开关影响。
+fn validate_mainland_compliance(field: &str, endpoint: &ModelEndpoint) -> Result<(), ConfigError> {
+    let id = endpoint.provider.unwrap_or(ProviderId::Custom);
+    let spec = providers::lookup(id)
+        .ok_or_else(|| ConfigError::invalid(format!("{field}.provider"), "未知供应商"))?;
+    if id != ProviderId::Dashscope {
+        return Err(ConfigError::invalid(
+            format!("{field}.provider"),
+            "中国大陆合规构建仅允许使用已备案的通义千问（百炼）",
+        ));
+    }
+    if endpoint.base_url.trim() != spec.base_url.unwrap_or_default() {
+        return Err(ConfigError::invalid(
+            format!("{field}.base_url"),
+            "中国大陆合规构建不允许改写通义千问的服务端点",
+        ));
+    }
+    Ok(())
 }
 
 fn default_temperature() -> f32 {
@@ -1576,6 +1601,28 @@ impl Default for Config {
                 history_limit: default_history_limit(),
             },
         }
+    }
+}
+
+impl Config {
+    /// iOS 首次运行的默认配置：指向已备案的通义千问（百炼兼容模式）。
+    ///
+    /// 仅用于 iOS 还没有本地配置文件时；桌面端继续走 `Config::default()` 的
+    /// Ollama 本地默认，不受影响。这里刻意不内置 API Key：密钥必须由用户自己
+    /// 填入并走 `Secret` 加密落盘，账单也归用户自己的阿里云账号。
+    ///
+    /// 因此这份配置在用户填 Key 之前是「待完成配置」状态，不直接落盘；
+    /// 首次启动由前端提示去设置页填百炼 API Key，保存时才会通过校验。
+    pub fn ios_default() -> Self {
+        let mut cfg = Config::default();
+        cfg.app.ui_language = UiLanguage::EnUs;
+        cfg.model.source = ModelSource::ThirdParty;
+        cfg.model.provider = Some(ProviderId::Dashscope);
+        cfg.model.base_url = None;
+        cfg.model.model_id = "qwen-plus".to_string();
+        cfg.model.api_key = None;
+        cfg.model.chat = None;
+        cfg
     }
 }
 
@@ -2577,5 +2624,33 @@ mod tests {
         std::fs::write(&target, b"new").unwrap();
         adopt_legacy_db(&target);
         assert_eq!(std::fs::read(&target).unwrap(), b"new");
+    }
+
+    #[test]
+    fn ios_default_points_to_filed_qwen_without_embedded_key() {
+        let cfg = Config::ios_default();
+        assert_eq!(cfg.model.provider, Some(ProviderId::Dashscope));
+        assert_eq!(cfg.model.source, ModelSource::ThirdParty);
+        assert_eq!(cfg.model.model_id, "qwen-plus");
+        assert_eq!(cfg.model.base_url, None);
+        assert!(cfg.model.api_key.is_none());
+        assert_eq!(cfg.app.ui_language, UiLanguage::EnUs);
+        // 桌面默认不受影响
+        assert_eq!(Config::default().model.provider, Some(ProviderId::Ollama));
+    }
+
+    #[test]
+    fn mainland_compliance_lock_allows_only_filed_qwen() {
+        let cfg = Config::ios_default();
+        let mut ep = cfg.model.resolve_endpoint(None);
+        assert!(validate_mainland_compliance("model", &ep).is_ok());
+
+        ep.provider = Some(ProviderId::Deepseek);
+        ep.model_id = "deepseek-chat".into();
+        assert!(validate_mainland_compliance("model", &ep).is_err());
+
+        ep.provider = Some(ProviderId::Dashscope);
+        ep.base_url = "https://other.example.com/v1".into();
+        assert!(validate_mainland_compliance("model", &ep).is_err());
     }
 }
